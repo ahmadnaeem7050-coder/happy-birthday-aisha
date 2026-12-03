@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aisha! ✨ Midnight & Gold Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --midnight-deep: #040814;
+            --midnight-royal: #0a142f;
+            --gold-light: #fef08a;
+            --gold-mid: #f59e0b;
+            --gold-rich: #d97706;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(ellipse at bottom, #0f1e45 0%, #050917 70%, #02040a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Luxury Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fffbeb 0%, #fde047 35%, #f59e0b 70%, #fef08a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(245, 158, 11, 0.35);
+        }
+
+        /* Luxury Glassmorphism Card */
+        .luxury-card {
+            background: linear-gradient(165deg, rgba(15, 28, 63, 0.72) 0%, rgba(7, 13, 31, 0.85) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(254, 240, 138, 0.2);
+        }
+
+        /* Shimmer Gold Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+            color: #090d16;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 35px rgba(251, 191, 36, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-gold:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Sky Lantern Floating & Launching Animations */
+        @keyframes lanternSway {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+
+        @keyframes lanternLaunch {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            40% {
+                transform: translateY(-160px) scale(0.85) rotate(3deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-550px) scale(0.25) rotate(-4deg);
+                opacity: 0;
+            }
+        }
+
+        .lantern-idle {
+            animation: lanternSway 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.65));
+        }
+
+        .lantern-launching {
+            animation: lanternLaunch 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards !important;
+            pointer-events: none;
+        }
+
+        /* Glowing Origami Star Twinkle inside Jar */
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.8)); }
+            50% { transform: scale(1.15) rotate(8deg); filter: drop-shadow(0 0 14px rgba(251, 191, 36, 1)); }
+        }
+
+        .jar-star {
+            animation: starPulse 2.8s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Pop-out Wish Modal Animation */
+        @keyframes wishPopIn {
+            0% { opacity: 0; transform: scale(0.75) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .wish-reveal {
+            animation: wishPopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Sparkler & Candle Flame Animations */
+        @keyframes sparklerFlicker {
+            0%, 100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+            25% { transform: scale(1.25, 0.85) rotate(4deg); opacity: 0.9; }
+            50% { transform: scale(0.9, 1.2) rotate(-2deg); opacity: 1; }
+            75% { transform: scale(1.18, 0.92) rotate(3deg); opacity: 0.95; }
+        }
+
+        .sparkler-burst {
+            transform-origin: center;
+            animation: sparklerFlicker 0.25s infinite alternate ease-in-out;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .sparkler-burst.extinguished {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+
+        @keyframes smokeDrift {
+            0% { opacity: 0.85; transform: translateY(0) scale(0.6); }
+            100% { opacity: 0; transform: translateY(-40px) translateX(10px) scale(1.7); }
+        }
+
+        .smoke-trail {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke-trail.active {
+            animation: smokeDrift 1.8s ease-out forwards;
+        }
+
+        /* Scratch Card Canvas Cursor */
+        #scratch-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between">
+
+    <!-- Fullscreen Starry Sky & Fireworks Canvas -->
+    <canvas id="sky-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Sticky Luxury Top Bar -->
+    <header class="sticky top-0 z-40 w-full px-4 py-3.5 bg-slate-950/60 backdrop-blur-md border-b border-amber-400/20">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="text-amber-400 text-lg">✦</span>
+                <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.2em] text-amber-200 uppercase">
+                    Aisha • Midnight Edition
+                </span>
+            </div>
+
+            <!-- Music Box Audio Toggle -->
+            <button id="music-toggle" onclick="toggleMusic()" class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-medium transition-all active:scale-95 cursor-pointer" aria-label="Toggle Music Box Melody">
+                <span id="music-icon">🎵</span>
+                <span id="music-label">Play Melody</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN LUXURY SCROLLABLE EXPERIENCE -->
+    <main class="relative z-10 w-full max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+        <!-- =========================================================
+             SECTION 1: MIDNIGHT SKY OPENING & SKY LANTERN LAUNCH
+        ========================================================== -->
+        <section id="section-lantern" class="luxury-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase mb-4">
+                <span>✨ Under The Midnight Stars ✨</span>
+            </div>
+
+            <!-- Headline (Transforms on Lantern Release) -->
+            <div id="opening-header">
+                <h1 class="font-cinzel text-3xl sm:text-5xl font-bold text-gold-gradient leading-tight mb-3">
+                    A Midnight Wish For Aisha
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base max-w-md mx-auto font-light leading-relaxed">
+                    Close your eyes, make a heartfelt birthday wish, and release your golden sky lantern into the stars.
+                </p>
+            </div>
+
+            <!-- Revealed Golden Birthday Banner after Lantern Launch -->
+            <div id="launched-header" class="hidden transition-all duration-700">
+                <p class="font-playfair italic text-amber-300 text-lg sm:text-xl mb-1">
+                    The stars celebrate you tonight...
+                </p>
+                <h1 class="font-cinzel text-4xl sm:text-6xl font-extrabold text-gold-gradient leading-tight mb-3">
+                    Happy Birthday Aisha!
+                </h1>
+                <p class="text-amber-100/80 text-sm sm:text-base max-w-md mx-auto font-light">
+                    May your year shine brighter than a thousand golden fireworks! ✨
+                </p>
+            </div>
+
+            <!-- Interactive Golden Sky Lantern SVG -->
+            <div class="relative h-56 sm:h-64 flex items-center justify-center my-4">
+                <div id="sky-lantern" onclick="releaseLantern()" class="lantern-idle cursor-pointer group" title="Tap to release lantern">
+                    <svg class="w-36 h-48 sm:w-40 sm:h-52 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 160 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="lanternGlow" cx="50%" cy="55%" r="55%">
+                                <stop offset="0%" stop-color="#FFFBEB"/>
+                                <stop offset="40%" stop-color="#FDE047"/>
+                                <stop offset="80%" stop-color="#F59E0B"/>
+                                <stop offset="100%" stop-color="#B45309"/>
+                            </radialGradient>
+                            <linearGradient id="lanternRim" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#78350F"/>
+                                <stop offset="50%" stop-color="#D97706"/>
+                                <stop offset="100%" stop-color="#78350F"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Outer Aura -->
+                        <ellipse cx="80" cy="95" rx="64" ry="78" fill="#F59E0B" opacity="0.16"/>
+                        <!-- Lantern Paper Body -->
+                        <path d="M46 28 C46 18 114 18 114 28 L128 85 C132 115 114 152 104 162 L56 162 C46 152 28 115 32 85 L46 28 Z" fill="url(#lanternGlow)" stroke="#FDE68A" stroke-width="1.5"/>
+                        <!-- Ribbing Lines -->
+                        <path d="M62 22 C54 75 56 125 65 162" stroke="#D97706" stroke-width="1.2" opacity="0.5"/>
+                        <path d="M98 22 C106 75 104 125 95 162" stroke="#D97706" stroke-width="1.2" opacity="0.5"/>
+                        <line x1="80" y1="20" x2="80" y2="162" stroke="#D97706" stroke-width="1.2" opacity="0.45"/>
+                        <!-- Decorative Star Emblem on Lantern -->
+                        <polygon points="80,72 84,84 96,84 86,91 90,103 80,96 70,103 74,91 64,84 76,84" fill="#FFFBEB" opacity="0.85"/>
+                        <!-- Top & Bottom Wooden/Gold Rims -->
+                        <ellipse cx="80" cy="24" rx="34" ry="6" fill="url(#lanternRim)"/>
+                        <ellipse cx="80" cy="162" rx="24" ry="5" fill="url(#lanternRim)"/>
+                        <!-- Inner Flame Core -->
+                        <ellipse cx="80" cy="148" rx="9" ry="13" fill="#FFFFFF" opacity="0.9"/>
+                        <!-- Hanging Gold Tassel -->
+                        <line x1="80" y1="167" x2="80" y2="188" stroke="#FBBF24" stroke-width="2"/>
+                        <circle cx="80" cy="189" r="3" fill="#FDE047"/>
+                        <path d="M77 192 L75 204 M80 192 L80 206 M83 192 L85 204" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="launch-btn" onclick="releaseLantern()" class="btn-gold px-7 py-3.5 rounded-full font-bold text-sm sm:text-base tracking-wide flex items-center gap-2.5 mx-auto cursor-pointer">
+                    <span>Make a Wish & Release Lantern</span>
+                    <span>🏮✨</span>
+                </button>
+
+                <button id="more-fireworks-btn" onclick="launchFireworksShow(7)" class="hidden btn-gold px-7 py-3.5 rounded-full font-bold text-sm sm:text-base tracking-wide flex items-center gap-2 mx-auto cursor-pointer">
+                    <span>Launch More Fireworks</span>
+                    <span>🎆</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: INTERACTIVE METALLIC GOLD SCRATCH-OFF CARD
+        ========================================================== -->
+        <section id="section-scratch" class="luxury-card rounded-3xl p-6 sm:p-10 text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] font-semibold tracking-[0.18em] uppercase mb-3">
+                Golden Foil Gift
+            </span>
+            <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-100 mb-2">
+                Scratch Your Secret Birthday Pass
+            </h2>
+            <p class="text-slate-300 text-xs sm:text-sm mb-6 font-light">
+                Rub your finger or cursor across the shimmering gold foil below to uncover your VIP surprise.
+            </p>
+
+            <!-- Scratch-Off Container -->
+            <div class="relative w-full max-w-md h-52 sm:h-56 mx-auto rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-[0_0_30px_rgba(245,158,11,0.25)] bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900">
+                
+                <!-- Underlying Revealed Secret Voucher -->
+                <div class="absolute inset-0 p-5 sm:p-6 flex flex-col items-center justify-center text-center select-none">
+                    <div class="w-full h-full border border-dashed border-amber-400/50 rounded-xl p-4 flex flex-col items-center justify-center bg-amber-500/5">
+                        <span class="text-2xl mb-1">👑🎟️</span>
+                        <h3 class="font-cinzel text-base sm:text-lg font-bold text-amber-300 tracking-wider uppercase mb-1">
+                            VIP Birthday Pass
+                        </h3>
+                        <p class="font-playfair italic text-sm sm:text-base text-amber-50 leading-snug">
+                            "Good for 1 Special Birthday Treat & Unlimited Smiles! Happy Birthday Aisha!"
+                        </p>
+                        <span class="mt-2 text-[10px] tracking-[0.2em] text-amber-400/80 uppercase">
+                            • Valid Forever •
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Interactive Gold Foil Canvas Layer -->
+                <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-10 transition-opacity duration-700"></canvas>
+            </div>
+
+            <!-- Helper Reveal All Button -->
+            <div class="mt-5 flex items-center justify-center gap-3">
+                <button id="reveal-scratch-btn" onclick="revealAllScratch()" class="px-5 py-2 rounded-full bg-slate-800/90 hover:bg-slate-800 border border-amber-400/40 text-amber-200 text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer">
+                    ✨ Reveal All
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: INTERACTIVE GLOWING WISH JAR
+        ========================================================== -->
+        <section id="section-jar" class="luxury-card rounded-3xl p-6 sm:p-10 text-center relative">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] font-semibold tracking-[0.18em] uppercase mb-3">
+                Constellation of Wishes
+            </span>
+            <h2 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-100 mb-2">
+                Aisha's Glowing Wish Jar
+            </h2>
+            <p class="text-slate-300 text-xs sm:text-sm mb-6 font-light">
+                Tap the glass jar to release a glowing origami star filled with a special birthday wish (<span id="wish-counter" class="text-amber-300 font-semibold">0/6</span> opened).
+            </p>
+
+            <!-- Interactive Glass Jar with Glowing Origami Stars SVG -->
+            <div onclick="popStarWish()" class="relative w-52 h-64 mx-auto cursor-pointer group flex items-center justify-center" title="Tap jar to open a star wish">
+                <svg class="w-full h-full drop-shadow-[0_0_25px_rgba(251,191,36,0.3)] transition-transform duration-300 group-hover:scale-105 group-active:scale-95" viewBox="0 0 200 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="glassBody" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+                            <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.08"/>
+                            <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.18"/>
+                        </linearGradient>
+                        <linearGradient id="corkLid" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#92400E"/>
+                            <stop offset="50%" stop-color="#D97706"/>
+                            <stop offset="100%" stop-color="#78350F"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Cork Stopper & Gold Ribbon -->
+                    <path d="M68 18 L132 18 L126 42 L74 42 Z" fill="url(#corkLid)" stroke="#FBBF24" stroke-width="1"/>
+                    <rect x="62" y="42" width="76" height="10" rx="5" fill="#F59E0B" stroke="#FEF08A" stroke-width="1"/>
+                    <!-- Ribbon Bow -->
+                    <path d="M100 47 C84 36 78 52 96 49" stroke="#FDE047" stroke-width="2.5" fill="none"/>
+                    <path d="M100 47 C116 36 122 52 104 49" stroke="#FDE047" stroke-width="2.5" fill="none"/>
+
+                    <!-- Glass Jar Silhouette -->
+                    <path d="M66 52 L134 52 C154 64 162 82 162 110 L162 210 C162 228 148 238 130 238 L70 238 C52 238 38 228 38 210 L38 110 C38 82 46 64 66 52 Z" fill="url(#glassBody)" stroke="#FDE68A" stroke-width="2" stroke-opacity="0.65"/>
+
+                    <!-- Glass Highlight Reflection -->
+                    <path d="M52 88 L52 205" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.28"/>
+                    <path d="M148 95 L148 195" stroke="#FDE047" stroke-width="1.5" stroke-linecap="round" opacity="0.22"/>
+
+                    <!-- Glowing Origami Stars Inside Jar -->
+                    <g class="jar-star" style="animation-delay: 0s;">
+                        <polygon points="75,205 79,214 89,214 81,220 84,229 75,223 66,229 69,220 61,214 71,214" fill="#FDE047"/>
+                    </g>
+                    <g class="jar-star" style="animation-delay: 0.5s;">
+                        <polygon points="122,202 126,211 136,211 128,217 131,226 122,220 113,226 116,217 108,211 118,211" fill="#FBBF24"/>
+                    </g>
+                    <g class="j
